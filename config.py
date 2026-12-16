@@ -84,11 +84,11 @@ CONFIG = {
 
     # ── Position sizing ──────────────────────────
     # 1 Delta contract = contract_value PAXG (0.001 oz as of 2026-10-17).
-    # 100 contracts = 0.1 oz gold = $0.10 P&L per $1 price move
-    # (owner decision 2026-10-17: same size as gold_4hr_reversal).
+    # 200 contracts = 0.2 oz gold = $0.20 P&L per $1 price move
+    # (same size as gold_4hr_reversal).
     # contract_value is read live from /v2/products at startup and must
     # match expected_contract_value, otherwise the bot refuses to start.
-    "contract_qty": 100,
+    "contract_qty": 200,
     "expected_contract_value": 0.001,
 
     # ── Candle / timeframe ───────────────────────
@@ -127,7 +127,7 @@ CONFIG = {
     "trading_mode": os.getenv("TRADING_MODE", "PAPER").upper(),
 
     # ── Virtual starting capital (paper mode) ────
-    "starting_capital": 100000.0,
+    "starting_capital": 100.0,
 
     # ── Monitoring loop intervals ────────────────
     "candle_poll_interval_s": 30,               # Far from candle boundary

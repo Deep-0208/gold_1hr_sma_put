@@ -233,11 +233,11 @@ class TestRisk(_ModeMixin, unittest.TestCase):
         self.assertEqual(calculate_gross_pnl(4150.0, 4170.0, 1000, 0.001), -20.0)
         self.assertEqual(calculate_gross_pnl(4150.0, 4130.0, 1, 0.001), 0.02)
 
-    def test_default_size_is_point_one_oz(self):
-        # Owner decision 2026-10-17: 100 contracts = 0.1 oz, same as gold_4hr
-        self.assertEqual(self._saved["contract_qty"], 100)
-        self.assertEqual(position_oz(self._saved["contract_qty"], 0.001), 0.1)
-        self.assertEqual(calculate_gross_pnl(4150.0, 4130.0, 100, 0.001), 2.0)
+    def test_default_size_is_point_two_oz(self):
+        # 200 contracts = 0.2 oz, same as gold_4hr
+        self.assertEqual(self._saved["contract_qty"], 200)
+        self.assertEqual(position_oz(self._saved["contract_qty"], 0.001), 0.2)
+        self.assertEqual(calculate_gross_pnl(4150.0, 4130.0, 200, 0.001), 4.0)
 
     def test_fees(self):
         fees = calculate_fees(4150.0, 4130.0, 1000, 0.001)
